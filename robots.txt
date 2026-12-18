@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alfanube.mercadosemu.com/sitemap.xml
