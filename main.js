@@ -107,6 +107,9 @@
       });
   });
 
+  // El botón nace desactivado en el HTML: sin este script, el envío no llegaría a ningún sitio
+  boton.disabled = false;
+
   // Fondo del menú al hacer scroll
   var nav = document.querySelector('.nav');
   var onScroll = function () { nav.classList.toggle('is-scrolled', window.scrollY > 24); };

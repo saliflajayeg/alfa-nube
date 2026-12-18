@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=3">
 <script src="config.js?v=3"></script>
-<script src="main.js?v=3" defer></script>
+<script src="main.js?v=4" defer></script>
 </head>
 <body>
 
@@ -307,7 +307,7 @@
       <ul class="contact" id="contact-list"></ul>
     </div>
     <div class="card">
-      <form class="form" id="form" novalidate>
+      <form class="form" id="form" method="post" novalidate>
         <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" maxlength="100" required></div>
         <div class="field"><label for="f-empresa">Empresa <i>(opcional)</i></label><input id="f-empresa" name="empresa" autocomplete="organization" maxlength="120"></div>
         <div class="field"><label for="f-telefono">Teléfono</label><input id="f-telefono" name="telefono" type="tel" autocomplete="tel" maxlength="30" aria-describedby="f-ayuda"></div>
@@ -326,7 +326,8 @@
         <div class="field field--full"><label for="f-mensaje">Tu proyecto</label><textarea id="f-mensaje" name="mensaje" rows="5" maxlength="3000" placeholder="A qué se dedica tu empresa y qué te gustaría conseguir" required></textarea></div>
         <div class="form__trap" aria-hidden="true"><label for="f-web">No rellenar</label><input id="f-web" name="web" tabindex="-1" autocomplete="off"></div>
         <p class="form__error" id="form-error" role="alert"></p>
-        <button class="btn btn--primary btn--lg" type="submit">Enviar solicitud</button>
+        <noscript><p class="form__error">Activa JavaScript en tu navegador para enviar el formulario.</p></noscript>
+        <button class="btn btn--primary btn--lg" type="submit" disabled>Enviar solicitud</button>
         <p class="form__legal">Usamos estos datos solo para responderte. <a href="privacidad.html">Privacidad</a></p>
       </form>
       <div class="sent" id="form-ok" tabindex="-1" hidden>
