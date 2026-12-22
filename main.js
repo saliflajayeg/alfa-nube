@@ -53,6 +53,7 @@
   var error = document.getElementById('form-error');
   var boton = form.querySelector('button');
   var ref = null; // mismo id al reintentar: el servidor no duplica la solicitud
+  var curso = form.getAttribute('data-tipo') === 'curso';
 
   document.querySelectorAll('[data-servicio]').forEach(function (a) {
     a.addEventListener('click', function () { form.elements.servicio.value = a.getAttribute('data-servicio'); });
@@ -63,25 +64,47 @@
     if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
   };
   form.addEventListener('input', function (e) { e.target.removeAttribute('aria-invalid'); });
+  form.addEventListener('change', function (e) { var g = e.target.closest('fieldset'); if (g) g.removeAttribute('aria-invalid'); });
+  var falloGrupo = function (texto, id) {
+    var g = document.getElementById(id);
+    error.textContent = texto;
+    g.setAttribute('aria-invalid', 'true');
+    g.querySelector('input').focus();
+  };
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (boton.disabled) return;
     error.textContent = '';
     var f = form.elements, d = {};
-    ['nombre', 'empresa', 'telefono', 'email', 'servicio', 'mensaje', 'web'].forEach(function (k) {
+    (curso ? ['nombre', 'telefono', 'email', 'ciudad', 'objetivo', 'mensaje', 'web'] : ['nombre', 'empresa', 'telefono', 'email', 'servicio', 'mensaje', 'web']).forEach(function (k) {
       d[k] = f[k].value.trim(); f[k].removeAttribute('aria-invalid');
     });
     if (d.nombre.length < 2) return fallo('Escribe tu nombre.', f.nombre);
     if (!d.telefono && !d.email) return fallo('Déjanos un teléfono o un email para poder responderte.', f.telefono);
     if (d.telefono && d.telefono.replace(/\D/g, '').length < 6) return fallo('Revisa el teléfono: parece incompleto.', f.telefono);
     if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return fallo('Revisa el email: parece incompleto.', f.email);
-    if (!d.servicio) return fallo('Elige qué necesitas.', f.servicio);
-    if (d.mensaje.length < 10) return fallo('Cuéntanos un poco más sobre tu proyecto.', f.mensaje);
+    if (curso) {
+      if (!d.ciudad) return fallo('Elige tu ciudad.', f.ciudad);
+      if (!d.objetivo) return fallo('Dinos para qué quieres el curso.', f.objetivo);
+      if (!f.nivel.value) return falloGrupo('Dinos si has usado la IA alguna vez.', 'g-nivel');
+      if (!f.modalidad.value) return falloGrupo('Elige cómo prefieres hacer el curso.', 'g-modalidad');
+      var intereses = Array.prototype.map.call(form.querySelectorAll('[name=interes]:checked'), function (c) { return c.value; });
+      // El servidor guarda el curso como una solicitud más: las respuestas van en el mensaje
+      d = {
+        nombre: d.nombre, telefono: d.telefono, email: d.email, web: d.web, servicio: 'curso', empresa: d.ciudad,
+        mensaje: ['Ciudad: ' + d.ciudad, 'Objetivo: ' + d.objetivo, 'Experiencia con IA: ' + f.nivel.value, 'Modalidad: ' + f.modalidad.value,
+          'Le interesa: ' + (intereses.join(', ') || 'sin indicar')].concat(d.mensaje ? ['Comentarios: ' + d.mensaje] : []).join('\n')
+      };
+    } else {
+      if (!d.servicio) return fallo('Elige qué necesitas.', f.servicio);
+      if (d.mensaje.length < 10) return fallo('Cuéntanos un poco más sobre tu proyecto.', f.mensaje);
+    }
 
     ref = ref || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
     d.ref = ref;
     boton.disabled = true;
+    var textoBoton = boton.textContent;
     boton.textContent = 'Enviando…';
     var corte = new AbortController();
     var reloj = setTimeout(function () { corte.abort(); }, 30000);
@@ -103,7 +126,7 @@
       .then(function () {
         clearTimeout(reloj);
         boton.disabled = false;
-        boton.textContent = 'Enviar solicitud';
+        boton.textContent = textoBoton;
       });
   });
 

@@ -1,9 +1,10 @@
 // Panel privado: lista de solicitudes del formulario. Los datos se pintan siempre como texto.
 (function () {
   var URLB = window.ALFA.formulario + '/solicitudes';
-  var SERV = { web: 'Web o aplicación', gestion: 'Sistema de gestión', marketing: 'Marketing y comunicación', soporte: 'Mantenimiento y soporte', otro: 'Otro' };
+  var SERV = { web: 'Web o aplicación', gestion: 'Sistema de gestión', marketing: 'Marketing y comunicación', contenido: 'Contenido con IA', curso: 'Curso de IA', soporte: 'Mantenimiento y soporte', otro: 'Otro' };
   var $ = function (id) { return document.getElementById(id); };
   var clave = sessionStorage.getItem('alfa-clave') || '';
+  var todas = [], ver = 'todas';
   var el = function (tag, texto, clase) {
     var n = document.createElement(tag);
     if (texto) n.textContent = texto;
@@ -43,14 +44,44 @@
     return pedir('').then(function (j) {
       sessionStorage.setItem('alfa-clave', clave);
       $('entrar').hidden = true;
-      var nuevas = j.solicitudes.filter(function (s) { return s.estado === 'nueva'; }).length;
-      $('aviso').textContent = j.solicitudes.length ? j.solicitudes.length + ' en total · ' + nuevas + ' sin contactar' : 'Todavía no hay solicitudes.';
-      $('lista').replaceChildren.apply($('lista'), j.solicitudes.map(ficha));
+      todas = j.solicitudes;
+      $('pestanas').hidden = false;
+      pintar();
     }).catch(function (e) {
       if (e && e.estado === 401) { sessionStorage.removeItem('alfa-clave'); $('entrar').hidden = false; }
       error(e);
     });
   };
+  var pintar = function () {
+    var lista = todas.filter(function (s) { return ver === 'todas' || (ver === 'curso') === (s.servicio === 'curso'); });
+    var nuevas = lista.filter(function (s) { return s.estado === 'nueva'; }).length;
+    var inscritos = todas.filter(function (s) { return s.servicio === 'curso'; }).length;
+    $('aviso').textContent = (lista.length ? lista.length + ' aquí · ' + nuevas + ' sin contactar' : 'No hay nada en esta lista.') + ' · ' + inscritos + (inscritos === 1 ? ' inscrito' : ' inscritos') + ' al curso';
+    $('lista').replaceChildren.apply($('lista'), lista.map(ficha));
+  };
+  document.querySelectorAll('[data-ver]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      ver = b.getAttribute('data-ver');
+      document.querySelectorAll('[data-ver]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      pintar();
+    });
+  });
+  // Lista de inscritos al curso en CSV (se abre en Excel); cada respuesta en su columna
+  $('csv').addEventListener('click', function () {
+    var cols = ['Ciudad', 'Objetivo', 'Experiencia con IA', 'Modalidad', 'Le interesa', 'Comentarios'];
+    var esc = function (v) { v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+    var filas = todas.filter(function (s) { return s.servicio === 'curso'; }).map(function (s) {
+      var r = {};
+      (s.mensaje || '').split('\n').forEach(function (l) { var i = l.indexOf(': '); if (i > 0) r[l.slice(0, i)] = l.slice(i + 2); });
+      return [new Date(s.ts).toLocaleString('es-ES'), s.nombre, s.telefono, s.email, s.estado].concat(cols.map(function (c) { return r[c]; })).map(esc).join(';');
+    });
+    var csv = '\ufeff' + [['Fecha', 'Nombre', 'Teléfono', 'Email', 'Estado'].concat(cols).map(esc).join(';')].concat(filas).join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'inscritos-curso-ia.csv';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
   $('entrar').addEventListener('submit', function (e) { e.preventDefault(); clave = $('clave').value.trim(); cargar(); });
   if (clave) cargar();
 })();
