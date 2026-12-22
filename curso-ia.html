@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Curso de creación de contenido con IA · Alfa Nube</title>
-<meta name="description" content="Aprende a crear textos, imágenes, flyers, vídeos y reels con ChatGPT, Claude y otras herramientas de inteligencia artificial. Curso práctico en español en Guinea Ecuatorial: 45.000 FCFA por persona. Inscripción abierta.">
+<meta name="description" content="Aprende a crear textos, imágenes, flyers, vídeos y reels con ChatGPT, Claude y otras herramientas de inteligencia artificial. Curso práctico en español en Guinea Ecuatorial. Inscripción abierta.">
 <meta name="theme-color" content="#0B1D4F">
 <meta property="og:title" content="Curso de creación de contenido con IA · Alfa Nube">
 <meta property="og:description" content="Textos, flyers, vídeos y reels con ChatGPT, Claude y más. Práctico, en español y desde cero. Inscripción abierta.">
@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=5">
 <script src="config.js?v=4"></script>
-<script src="main.js?v=6" defer></script>
+<script src="main.js?v=7" defer></script>
 </head>
 <body>
 
@@ -63,8 +63,7 @@
       <div><dt>Nivel</dt><dd>Desde cero, sin experiencia previa</dd></div>
       <div><dt>Herramientas</dt><dd>ChatGPT, Claude y herramientas de imagen, voz y vídeo</dd></div>
       <div><dt>Formato</dt><dd>Práctico: creas tu propio contenido en clase</dd></div>
-      <div><dt>Precio</dt><dd>45.000 FCFA por persona</dd></div>
-      <div><dt>Fechas</dt><dd>Te las enviamos por privado al inscribirte</dd></div>
+      <div><dt>Precio y fechas</dt><dd>Te los enviamos por privado al recibir tu formulario</dd></div>
     </dl>
   </div>
 </section>
@@ -112,7 +111,7 @@
     </div>
     <div class="faq__list">
       <details><summary>¿Necesito saber de tecnología?</summary><p>No. El curso empieza desde cero. Si sabes usar WhatsApp y redes sociales, puedes seguirlo.</p></details>
-      <details><summary>¿Cuánto cuesta y cuándo empieza?</summary><p>El curso cuesta 45.000 FCFA por persona. Las fechas y el horario de la próxima edición se los enviamos por privado a las personas inscritas. Inscribirte no te compromete a nada.</p></details>
+      <details><summary>¿Cuánto cuesta y cuándo empieza?</summary><p>Cuéntanos en el formulario con qué equipo, conexión y herramientas cuentas. Con esa información te enviaremos por privado el precio, las fechas y el horario. Rellenarlo no te compromete a nada.</p></details>
       <details><summary>¿Es presencial u online?</summary><p>Indícanos en el formulario qué prefieres. Organizaremos las ediciones según la demanda.</p></details>
       <details><summary>¿Las herramientas son de pago?</summary><p>Muchas tienen una versión gratuita. Te explicamos con cuáles empezar y cuándo merece la pena pagar.</p></details>
       <details><summary>¿Qué necesito llevar?</summary><p>Te lo indicaremos antes de empezar. Muchas herramientas funcionan desde el móvil; con un ordenador se aprovechan mejor.</p></details>
@@ -126,7 +125,7 @@
     <div class="cta__text">
       <p class="eyebrow eyebrow--light">Inscripción</p>
       <h2>Reserva tu interés en el curso.</h2>
-      <p class="lead">Precio: <b style="color:#fff">45.000 FCFA por persona</b>. Rellena el formulario y te enviaremos por privado las fechas y el horario de la próxima edición. Sin compromiso.</p>
+      <p class="lead">Cuéntanos con qué cuentas para seguir el curso. Revisaremos tus respuestas y te enviaremos por privado el precio, las fechas y el horario. Sin compromiso.</p>
     </div>
     <div class="card">
       <form class="form" id="form" data-tipo="curso" method="post" novalidate>
@@ -146,6 +145,24 @@
             <option>Promocionar mi negocio</option><option>Crear contenido para mis redes</option><option>Trabajar creando contenido para otros</option><option>Para mi trabajo actual</option><option>Otro</option>
           </select>
         </div>
+        <fieldset class="chips field--full" id="g-ordenador"><legend>¿Tienes acceso a un ordenador?</legend>
+          <label><input type="radio" name="ordenador" value="Sí, propio"><span>Sí, es mío</span></label>
+          <label><input type="radio" name="ordenador" value="Sí, prestado o del trabajo"><span>Sí, prestado o del trabajo</span></label>
+          <label><input type="radio" name="ordenador" value="No, solo móvil"><span>No, solo tengo móvil</span></label>
+          <label><input type="radio" name="ordenador" value="No tiene ordenador ni smartphone"><span>No tengo ninguno de los dos</span></label>
+        </fieldset>
+        <fieldset class="chips field--full" id="g-internet"><legend>¿Qué conexión a internet tienes?</legend>
+          <label><input type="radio" name="internet" value="Wi-Fi en casa o en el trabajo"><span>Wi-Fi en casa o en el trabajo</span></label>
+          <label><input type="radio" name="internet" value="Solo datos móviles"><span>Solo datos móviles</span></label>
+          <label><input type="radio" name="internet" value="Sin conexión habitual"><span>No tengo conexión habitual</span></label>
+        </fieldset>
+        <fieldset class="chips field--full" id="g-suscripcion"><legend>¿Tienes una suscripción de pago a ChatGPT o Claude?</legend>
+          <label><input type="radio" name="suscripcion" value="Sí, ChatGPT"><span>Sí, ChatGPT</span></label>
+          <label><input type="radio" name="suscripcion" value="Sí, Claude"><span>Sí, Claude</span></label>
+          <label><input type="radio" name="suscripcion" value="Sí, ChatGPT y Claude"><span>Sí, las dos</span></label>
+          <label><input type="radio" name="suscripcion" value="No, usa la versión gratuita"><span>No, uso la versión gratuita</span></label>
+          <label><input type="radio" name="suscripcion" value="No tiene cuenta"><span>No tengo cuenta en ninguna</span></label>
+        </fieldset>
         <fieldset class="chips field--full" id="g-nivel"><legend>¿Has usado la IA alguna vez?</legend>
           <label><input type="radio" name="nivel" value="Nunca la he usado"><span>Nunca</span></label>
           <label><input type="radio" name="nivel" value="La he probado alguna vez"><span>La he probado</span></label>
@@ -173,7 +190,7 @@
       <div class="sent" id="form-ok" tabindex="-1" hidden>
         <img src="img/marca/simbolo-color.svg" alt="" width="96" height="48">
         <h3>¡Inscripción recibida!</h3>
-        <p>Te escribiremos por el teléfono o el email que nos has dejado con las fechas y el horario de la próxima edición.</p>
+        <p>Te escribiremos por el teléfono o el email que nos has dejado con el precio, las fechas y el horario de la próxima edición.</p>
       </div>
     </div>
   </div>

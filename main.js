@@ -94,13 +94,16 @@
     if (curso) {
       if (!d.ciudad) return fallo('Elige tu ciudad.', f.ciudad);
       if (!d.objetivo) return fallo('Dinos para qué quieres el curso.', f.objetivo);
+      if (!f.ordenador.value) return falloGrupo('Dinos si tienes acceso a un ordenador.', 'g-ordenador');
+      if (!f.internet.value) return falloGrupo('Dinos qué conexión a internet tienes.', 'g-internet');
+      if (!f.suscripcion.value) return falloGrupo('Dinos si tienes una suscripción a ChatGPT o Claude.', 'g-suscripcion');
       if (!f.nivel.value) return falloGrupo('Dinos si has usado la IA alguna vez.', 'g-nivel');
       if (!f.modalidad.value) return falloGrupo('Elige cómo prefieres hacer el curso.', 'g-modalidad');
       var intereses = Array.prototype.map.call(form.querySelectorAll('[name=interes]:checked'), function (c) { return c.value; });
       // El servidor guarda el curso como una solicitud más: las respuestas van en el mensaje
       d = {
         nombre: d.nombre, telefono: d.telefono, email: d.email, web: d.web, servicio: 'curso', empresa: d.ciudad,
-        mensaje: ['Ciudad: ' + d.ciudad, 'Objetivo: ' + d.objetivo, 'Experiencia con IA: ' + f.nivel.value, 'Modalidad: ' + f.modalidad.value,
+        mensaje: ['Ordenador: ' + f.ordenador.value, 'Internet: ' + f.internet.value, 'Suscripción IA: ' + f.suscripcion.value, 'Ciudad: ' + d.ciudad, 'Objetivo: ' + d.objetivo, 'Experiencia con IA: ' + f.nivel.value, 'Modalidad: ' + f.modalidad.value,
           'Le interesa: ' + (intereses.join(', ') || 'sin indicar')].concat(d.mensaje ? ['Comentarios: ' + d.mensaje] : []).join('\n')
       };
     } else {

@@ -69,7 +69,7 @@
   });
   // Lista de inscritos al curso en CSV (se abre en Excel); cada respuesta en su columna
   $('csv').addEventListener('click', function () {
-    var cols = ['Ciudad', 'Objetivo', 'Experiencia con IA', 'Modalidad', 'Le interesa', 'Comentarios'];
+    var cols = ['Ordenador', 'Internet', 'Suscripción IA', 'Ciudad', 'Objetivo', 'Experiencia con IA', 'Modalidad', 'Le interesa', 'Comentarios'];
     var esc = function (v) { v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
     var filas = todas.filter(function (s) { return s.servicio === 'curso'; }).map(function (s) {
       var r = {};
