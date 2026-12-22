@@ -11,7 +11,7 @@ window.ALFA = {
   formulario: location.hostname === 'localhost' ? 'http://localhost:8791' : 'https://alfa-nube-formulario.egmusicapp.workers.dev',
 
   // Email de contacto. Vacío = no se muestra.
-  email: '',
+  email: 'alfanube@mercadosemu.com',
 
   // Dirección / horario (texto libre). Vacío = no se muestra.
   oficina: 'Malabo, Guinea Ecuatorial',
