@@ -7,7 +7,8 @@ window.ALFA = {
   whatsapp: '',
 
   // Dónde se guardan las solicitudes del formulario de contacto.
-  formulario: 'https://alfa-nube-formulario.egmusicapp.workers.dev',
+  // (en local se usa el servidor de pruebas, para no ensuciar los datos reales)
+  formulario: location.hostname === 'localhost' ? 'http://localhost:8791' : 'https://alfa-nube-formulario.egmusicapp.workers.dev',
 
   // Email de contacto. Vacío = no se muestra.
   email: '',

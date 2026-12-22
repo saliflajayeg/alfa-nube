@@ -45,7 +45,8 @@
       sessionStorage.setItem('alfa-clave', clave);
       $('entrar').hidden = true;
       todas = j.solicitudes;
-      $('pestanas').hidden = false;
+      $('pestanas').hidden = $('vistas').hidden = false;
+      try { localStorage.setItem('alfa-equipo', '1'); } catch (e) {} // tus visitas no cuentan en las estadísticas
       pintar();
     }).catch(function (e) {
       if (e && e.estado === 401) { sessionStorage.removeItem('alfa-clave'); $('entrar').hidden = false; }

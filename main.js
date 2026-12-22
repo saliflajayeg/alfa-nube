@@ -2,6 +2,13 @@
   var A = window.ALFA || {};
   var fmt = function (n) { return n.toLocaleString('es-ES').replace(/,/g, '.') + ' FCFA'; };
 
+  // Contar la visita: sin cookies. No cuenta los dispositivos que han entrado al panel.
+  var yo = null;
+  try { yo = localStorage.getItem('alfa-equipo'); } catch (e) {}
+  if (A.formulario && !yo) {
+    fetch(A.formulario + '/visita', { method: 'POST', keepalive: true, body: JSON.stringify({ pagina: location.pathname, ref: new URLSearchParams(location.search).get('ref') || '', desde: document.referrer }) }).catch(function () {});
+  }
+
   // WhatsApp: cada [data-wa] abre el chat con su mensaje; sin número, se queda en #contacto
   if (A.whatsapp) {
     document.querySelectorAll('[data-wa]').forEach(function (a) {

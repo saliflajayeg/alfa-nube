@@ -3,17 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solicitudes · Alfa Nube</title>
+<title>Panel · Alfa Nube</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/img/marca/favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=4">
+<link rel="stylesheet" href="/styles.css?v=5">
 </head>
 <body>
 <header class="nav is-scrolled"><div class="wrap nav__in"><a href="/" class="nav__logo"><img src="/img/marca/logo-horizontal-blanco.svg" alt="Alfa Nube, inicio" width="150" height="24"></a></div></header>
 <main class="wrap doc adm">
-<h1>Solicitudes</h1>
+<h1>Panel</h1>
 <form id="entrar" class="adm__login"><div class="field"><label for="clave">Contraseña</label><input id="clave" type="password" autocomplete="current-password" required></div><button class="btn btn--primary">Entrar</button></form>
+<nav class="adm__tabs adm__vistas" id="vistas" aria-label="Secciones" hidden>
+  <button type="button" class="btn btn--outline btn--sm" data-vista="solicitudes" aria-pressed="true">Solicitudes</button>
+  <button type="button" class="btn btn--outline btn--sm" data-vista="visitas" aria-pressed="false">Visitas a la web</button>
+</nav>
+<section id="visitas" class="est" hidden>
+  <div class="adm__tabs" role="group" aria-label="Periodo">
+    <button type="button" class="btn btn--outline btn--sm" data-dias="7" aria-pressed="false">7 días</button>
+    <button type="button" class="btn btn--outline btn--sm" data-dias="30" aria-pressed="true">30 días</button>
+    <button type="button" class="btn btn--outline btn--sm" data-dias="90" aria-pressed="false">90 días</button>
+  </div>
+  <p id="est-aviso" role="status"></p>
+  <div id="est"></div>
+</section>
+<div id="solicitudes">
 <p id="aviso" role="status"></p>
 <div class="adm__tabs" id="pestanas" hidden>
   <button type="button" class="btn btn--outline btn--sm" data-ver="todas" aria-pressed="true">Todas</button>
@@ -22,8 +36,10 @@
   <button type="button" class="btn btn--primary btn--sm" id="csv">Descargar inscritos (Excel)</button>
 </div>
 <div id="lista" class="adm__list"></div>
+</div>
 </main>
-<script src="/config.js?v=3"></script>
-<script src="/admin.js?v=4"></script>
+<script src="/config.js?v=4"></script>
+<script src="/admin.js?v=5"></script>
+<script src="/estadisticas.js?v=1"></script>
 </body>
 </html>
